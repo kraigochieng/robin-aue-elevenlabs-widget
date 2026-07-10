@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Talk to the Agent</title>
+<title>Talk to the AUE East Africa Agent</title>
 <style>
   :root {
     --bg: #0d1117;
@@ -91,13 +91,36 @@
 <body>
 
   <div class="eyebrow"><span class="pulse-ring"></span>Live &amp; listening</div>
-  <h1>Talk to the agent</h1>
+  <h1 id="heading">Talk to the AUE East Africa Agent</h1>
   <p class="subtitle">Tap the widget in the corner to start a voice conversation. No sign-up, no download — just speak.</p>
 
-  <elevenlabs-convai agent-id="agent_4701kkdzewdpe118aymmgdex36gr"></elevenlabs-convai>
-  <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
-
   <footer>Powered by ElevenLabs Conversational AI</footer>
+
+  <script>
+    // Read ?user_name=... from the URL, e.g. yoursite.com/?user_name=Sam
+    const params = new URLSearchParams(window.location.search);
+    const userName = params.get('user_name');
+
+    // Personalize the heading if a name was provided
+    if (userName) {
+      document.getElementById('heading').textContent = `Talk to the agent, ${userName}`;
+    }
+
+    // Build the widget element with the required dynamic variable already set,
+    // then append it and load the widget script.
+    const widget = document.createElement('elevenlabs-convai');
+    widget.setAttribute('agent-id', 'agent_4701kkdzewdpe118aymmgdex36gr');
+    widget.setAttribute(
+      'dynamic-variables',
+      JSON.stringify({ user_name: userName || 'Guest' })
+    );
+    document.body.appendChild(widget);
+
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/@elevenlabs/convai-widget-embed';
+    script.async = true;
+    document.body.appendChild(script);
+  </script>
 
 </body>
 </html>
